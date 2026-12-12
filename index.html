@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>yumyum story · 영상 속 재료 장바구니</title>
+<meta name="description" content="yumyum story 쇼츠에 나온 음식 재료·밀키트 모음. 영상 속 음식 이름으로 검색하세요.">
+<meta property="og:title" content="yumyum story · 영상 속 재료 장바구니">
+<meta property="og:description" content="쇼츠에 나온 그 음식, 여기서 찾아보세요 🛒">
+<meta property="og:image" content="banner.jpg">
+<meta name="theme-color" content="#fff6ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff6ea; --paper:#fffdf8; --ink:#3a2617; --sub:#8b6f5a; --line:#f0dfc8;
+    --tomato:#e8552f; --tomato-dk:#c9431f; --butter:#ffd36b; --cream:#fbead2; --leaf:#5aa852;
+    --shadow:0 1px 2px rgba(90,52,20,.06),0 8px 24px rgba(90,52,20,.08);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;color:var(--ink);background:var(--bg);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(rgba(232,85,47,.07) 1.4px,transparent 1.6px);background-size:22px 22px}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+
+  /* ---------- 헤더 ---------- */
+  .hero{position:relative;margin:0 -16px}
+  .hero img{display:block;width:100%;aspect-ratio:3/1;object-fit:cover}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;
+    background:repeating-linear-gradient(90deg,var(--tomato) 0 18px,#fff 18px 36px);
+    -webkit-mask:radial-gradient(9px at 9px 0,transparent 98%,#000) 0 0/18px 18px repeat-x;
+            mask:radial-gradient(9px at 9px 0,transparent 98%,#000) 0 0/18px 18px repeat-x;opacity:.9}
+  .intro{text-align:center;padding:26px 4px 6px}
+  .intro h1{font-family:Jua,"Pretendard Variable",sans-serif;font-weight:400;font-size:28px;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+  .intro h1 .pop{color:var(--tomato)}
+  .intro p{margin:0;color:var(--sub);font-size:15px;line-height:1.55}
+  .intro p .en{display:block;font-size:13px;opacity:.85}
+
+  /* ---------- 검색 ---------- */
+  .searchbar{position:sticky;top:0;z-index:5;padding:14px 0 10px;
+    background:linear-gradient(var(--bg) 82%,rgba(255,246,234,0));}
+  .search{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;background:#fff;border:2.5px solid var(--ink);
+    border-radius:999px;padding:4px 6px 4px 18px;box-shadow:0 4px 0 var(--ink)}
+  .search:focus-within{box-shadow:0 4px 0 var(--tomato);border-color:var(--tomato)}
+  .search svg{flex:none;width:20px;height:20px;color:var(--sub)}
+  .search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:17px;padding:11px 0;color:var(--ink)}
+  .search input::placeholder{color:#b9a08a}
+  .search button{flex:none;border:0;background:var(--cream);color:var(--sub);width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;display:none}
+  .search.has-q button{display:block}
+  .chips{display:flex;gap:8px;overflow-x:auto;max-width:640px;margin:12px auto 0;padding:2px 2px 4px;scrollbar-width:none;justify-content:flex-start}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:600;
+    padding:7px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--tomato);color:var(--tomato)}
+  .chip.on{background:var(--tomato);border-color:var(--tomato);color:#fff}
+  .chip.more{border-style:dashed;color:var(--sub)}
+  .chip.more.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chiplabel{flex:none;align-self:center;font-size:12.5px;font-weight:700;color:var(--sub);margin-right:2px}
+  .allkw{display:none;max-width:760px;margin:10px auto 0;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:12px;
+    max-height:220px;overflow:auto;box-shadow:var(--shadow)}
+  .allkw.open{display:flex;flex-wrap:wrap;gap:6px}
+  .allkw .chip{font-size:13px;padding:6px 12px}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0;font-size:13px;color:var(--sub)}
+  .moreBtn{display:none;margin:22px auto 0;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:15px;
+    padding:12px 26px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+  .moreBtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+
+  /* ---------- 카드 목록 ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:16px;margin:8px 0 0}
+  .card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:14px;display:flex;flex-direction:column;gap:12px;transition:transform .18s,box-shadow .18s}
+  .top{display:flex;gap:14px}
+  .thumb{position:relative;flex:none;width:92px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--cream);
+    display:flex;align-items:center;justify-content:center;font-size:34px;text-decoration:none}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .play{position:absolute;inset:auto 6px 6px auto;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);
+    display:flex;align-items:center;justify-content:center}
+  .thumb .play::before{content:"";border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
+  .info{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px;padding-top:2px}
+  .tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .kw{font-size:12.5px;font-weight:800;color:var(--tomato);background:#fde7de;padding:3px 9px;border-radius:999px}
+  .date{font-size:12px;color:var(--sub)}
+  .new{font-size:11px;font-weight:800;color:var(--ink);background:var(--butter);padding:2px 7px;border-radius:6px;letter-spacing:.04em}
+  .col{font-family:Jua,"Pretendard Variable",sans-serif;font-weight:400;font-size:19px;line-height:1.3;margin:2px 0 0;word-break:keep-all}
+  .vt{font-size:12.5px;color:var(--sub);line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .watch{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--sub);text-decoration:none;border-bottom:1px dashed currentColor;margin-top:auto}
+  .watch:hover{color:var(--tomato)}
+
+  .products{display:flex;flex-direction:column;gap:8px}
+  .p{display:flex;align-items:center;gap:12px;text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:16px;
+    padding:9px 10px 9px 9px;transition:border-color .15s,transform .15s}
+  .p:hover{border-color:var(--tomato)}
+  .p:active{transform:scale(.985)}
+  .pi{flex:none;width:68px;height:68px;border-radius:12px;background:var(--cream) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden}
+  .pi img{width:100%;height:100%;object-fit:cover}
+  .pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+  .pn{font-size:14px;font-weight:600;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+  .buy{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:#fff;background:var(--tomato);
+    padding:6px 12px;border-radius:999px}
+  .p:hover .buy{background:var(--tomato-dk)}
+  .soon{font-size:13px;color:var(--sub);background:var(--cream);border-radius:12px;padding:12px;text-align:center}
+
+  .empty{display:none;text-align:center;padding:56px 0 24px;color:var(--sub)}
+  .empty b{display:block;font-size:44px;margin-bottom:8px}
+  .notice{max-width:640px;margin:28px auto 0;font-size:12px;line-height:1.6;color:var(--sub);text-align:center;background:var(--cream);border-radius:14px;padding:12px 14px}
+  footer{text-align:center;padding:18px 0 calc(28px + env(safe-area-inset-bottom));font-size:12.5px;color:var(--sub);line-height:1.8}
+  footer a{font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}
+
+  /* ---------- 태블릿·PC ---------- */
+  @media (min-width:720px){
+    br.m{display:none}
+    .wrap{padding:0 28px}
+    .hero{margin:20px 0 0}
+    .hero img{border-radius:28px;box-shadow:var(--shadow)}
+    .hero::after{display:none}
+    .intro{padding-top:32px}
+    .intro h1{font-size:36px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:20px;margin-top:14px}
+    .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(90,52,20,.06),0 16px 36px rgba(90,52,20,.13)}
+    .thumb{width:110px}
+    .chips{justify-content:center;flex-wrap:wrap;overflow:visible}
+  }
+  @media (min-width:1080px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .intro h1{font-size:40px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero"><img src="banner.jpg" alt="yumyum story"></header>
+
+  <section class="intro">
+    <h1>영상 속 그 음식,<br class="m"> <span class="pop" style="white-space:nowrap">여기서 찾기 🛒</span></h1>
+    <p>쇼츠 설명란에 적힌 <b>검색어</b>를 입력하거나 아래 버튼을 눌러 보세요.<span class="en">Find the food from our Shorts — search by its name.</span></p>
+  </section>
+
+  <div class="searchbar">
+    <label class="search" id="box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="예) 떡볶이, 어묵탕, 붕어빵" autocomplete="off" enterkeyhint="search" aria-label="음식 이름 검색">
+      <button type="button" id="clear" aria-label="검색어 지우기">✕</button>
+    </label>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="allkw" id="allkw"></div>
+  <div class="meta"><span id="count"></span><span>최신순</span></div>
+
+  <main class="grid" id="list"></main>
+  <button class="moreBtn" id="more" type="button"></button>
+  <div class="empty" id="empty"><b>🥲</b>찾는 음식이 아직 없어요.<br>검색어를 다시 확인하거나 위 버튼을 눌러 보세요.</div>
+
+  <p class="notice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>쿠팡 상품은 한국 배송 기준이에요 · Coupang ships within Korea.</p>
+  <footer><a href="https://www.youtube.com/@YumYum_Story" target="_blank" rel="noopener">▶ YouTube · yumyum story</a><br>귀여운 음식들의 쿠킹 ASMR</footer>
+</div>
+<script>
+const DATA = [{"date": "2026-12-09", "keyword": "떡볶이", "collection": "떡볶이들의 치즈 이불 🧀 떡볶이 재료", "video_title": "치즈 떡볶이 🧀 Rice Cakes Jump Into Spicy Tteokbokki | Cheese Tteokbokki ASMR", "thumb": "thumbs/2026-12-09_EP4.jpg", "youtube_url": "https://youtube.com/shorts/AyRQzYKjJgA", "products": [{"name": "두끼 즉석 떡볶이 (냉동), 560g, 2개", "url": "https://link.coupang.com/a/jpJfMm7Hcy", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/retail/images/2025/03/20/9/5/a1a60339-fce6-4579-9a1b-fb51b0609dde.jpg"}]}, {"date": "2026-12-09", "keyword": "스테이크", "collection": "스테이크 용접공 🔥 스테이크 재료", "video_title": "스테이크 용접공 🔥 Steak Becomes a Welder | Sizzling Steak ASMR", "thumb": "thumbs/2026-12-09_EP3.jpg", "youtube_url": "https://youtube.com/shorts/STqy-pRCn_c", "products": [{"name": "미트엔조이 시즈닝 부채살 스테이크, 180g, 1개", "url": "https://link.coupang.com/a/jpJjo184xE", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/rs_quotation_api/vxyg3pl6/f26098ce1739438c88788206029b0cb6.jpg"}]}, {"date": "2026-12-09", "keyword": "붕어빵", "collection": "팥돌이의 황금 갑옷 🐟 붕어빵 재료", "video_title": "붕어빵 사우나 🐟 Red Bean Survives the Sauna | Korean Street Food ASMR", "thumb": "thumbs/2026-12-09_EP2.jpg", "youtube_url": "https://youtube.com/shorts/KBAMa57kBKQ", "products": [{"name": "비비고 슈크림 붕어빵 (냉동), 300g, 1개", "url": "https://link.coupang.com/a/jpJhCIASjs", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/retail/images/154626592679808-04814e46-d26a-425c-b261-535c365c0006.jpg"}]}, {"date": "2026-12-09", "keyword": "어묵탕", "collection": "어묵이들의 겨울 목욕탕 ♨️ 어묵탕 재료", "video_title": "어묵 목욕탕 ♨️ Fish Cakes Take a Hot Bath | Korean Street Food ASMR", "thumb": "thumbs/2026-12-09_EP1.jpg", "youtube_url": "https://youtube.com/shorts/HuuuKczixR8", "products": [{"name": "삼호어묵 CJ 정통어묵탕, 336g, 1개", "url": "https://link.coupang.com/a/jpG9S8oOnQ", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/retail/images/1736674163626938-587df83c-1649-414a-9fe3-5fb543c40085.jpg"}]}];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).toLowerCase().replace(/\s+/g, "");
+const newest = DATA.length ? DATA.reduce((m, d) => d.date > m ? d.date : m, "") : "";
+const md = d => { const [, m, day] = d.split("-"); return `${+m}월 ${+day}일`; };
+
+function card(d){
+  const thumbInner = d.thumb ? `<img src="${esc(d.thumb)}" alt="" loading="lazy">${d.youtube_url ? '<span class="play"></span>' : ""}` : "🍽️";
+  const thumb = d.youtube_url
+    ? `<a class="thumb" href="${esc(d.youtube_url)}" target="_blank" rel="noopener" aria-label="영상 보기">${thumbInner}</a>`
+    : `<div class="thumb">${thumbInner}</div>`;
+  const prods = d.products.length ? d.products.map(p => `
+      <a class="p" href="${esc(p.url)}" target="_blank" rel="sponsored noopener">
+        <span class="pi">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='🛒'">` : "🛒"}</span>
+        <span class="pt"><span class="pn">${esc(p.name)}</span><span class="buy">쿠팡에서 보기 ›</span></span>
+      </a>`).join("") : `<div class="soon">상품 준비 중이에요 🍳</div>`;
+  return `<article class="card">
+    <div class="top">${thumb}
+      <div class="info">
+        <div class="tags"><span class="kw">#${esc(d.keyword)}</span>${d.date === newest ? '<span class="new">NEW</span>' : ""}<span class="date">${md(d.date)}</span></div>
+        <h2 class="col">${esc(d.collection)}</h2>
+        <p class="vt">${esc(d.video_title)}</p>
+        ${d.youtube_url ? `<a class="watch" href="${esc(d.youtube_url)}" target="_blank" rel="noopener">영상 다시 보기</a>` : ""}
+      </div>
+    </div>
+    <div class="products">${prods}</div>
+  </article>`;
+}
+
+const PAGE = 12;      // 카드는 12개씩 보여 주고 '더 보기'
+const RECENT = 8;     // 검색창 아래 버튼은 최근 음식 8개만
+let shown = PAGE;
+
+function render(){
+  const raw = $("#q").value, q = norm(raw);
+  $("#box").classList.toggle("has-q", !!raw);
+  const hits = DATA.filter(d => !q || [d.keyword, d.collection, d.video_title, ...d.products.map(p => p.name)].some(t => norm(t).includes(q)));
+  $("#list").innerHTML = hits.slice(0, shown).map(card).join("");
+  $("#empty").style.display = hits.length ? "none" : "block";
+  const rest = hits.length - shown;
+  $("#more").style.display = rest > 0 ? "block" : "none";
+  $("#more").textContent = `더 보기 (${rest}개 남음)`;
+  $("#count").textContent = q ? `「${raw.trim()}」 ${hits.length}개` : `영상 ${DATA.length}개`;
+  document.querySelectorAll(".chip[data-k]").forEach(c => c.classList.toggle("on", norm(c.dataset.k) === q));
+  const u = new URL(location.href); q ? u.searchParams.set("q", raw.trim()) : u.searchParams.delete("q"); history.replaceState(null, "", u);
+}
+
+const kws = [...new Set(DATA.map(d => d.keyword))];   // DATA 가 최신순이라 앞쪽이 최근 음식
+const chipHtml = k => `<button class="chip" type="button" data-k="${esc(k)}">${esc(k)}</button>`;
+$("#chips").innerHTML = (kws.length > RECENT ? '<span class="chiplabel">최근</span>' : "")
+  + kws.slice(0, RECENT).map(chipHtml).join("")
+  + (kws.length > RECENT ? `<button class="chip more" type="button" id="allbtn">전체 ${kws.length}개 ▾</button>` : "");
+$("#allkw").innerHTML = [...kws].sort((a, b) => a.localeCompare(b, "ko")).map(chipHtml).join("");
+function pick(e){
+  const k = e.target.dataset && e.target.dataset.k;
+  if (e.target.id === "allbtn") {
+    const open = $("#allkw").classList.toggle("open");
+    e.target.classList.toggle("on", open); e.target.textContent = `전체 ${kws.length}개 ${open ? "▴" : "▾"}`; return;
+  }
+  if (!k) return;
+  $("#q").value = norm($("#q").value) === norm(k) ? "" : k;
+  shown = PAGE; render();
+  if (e.currentTarget.id === "allkw") { $("#allkw").classList.remove("open"); const b = $("#allbtn"); if (b) { b.classList.remove("on"); b.textContent = `전체 ${kws.length}개 ▾`; } }
+}
+$("#chips").addEventListener("click", pick);
+$("#allkw").addEventListener("click", pick);
+$("#more").addEventListener("click", () => { shown += PAGE; render(); });
+$("#q").addEventListener("input", () => { shown = PAGE; render(); });
+$("#clear").addEventListener("click", () => { $("#q").value = ""; shown = PAGE; render(); $("#q").focus(); });
+$("#q").value = new URLSearchParams(location.search).get("q") || "";
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>쿠팡으로 이동 중… · yumyum story</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff8ee;
+       font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#4a3b32;text-align:center}
+  .box{padding:24px}
+  .em{font-size:44px}
+  p{margin:10px 0;line-height:1.6}
+  small{color:#9a8a7d;font-size:12px}
+  a{color:#e8553d;font-weight:700}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="em">🛒</div>
+  <p id="msg">쿠팡으로 이동하고 있어요…</p>
+  <p><a id="go" href="../">바로 가기</a></p>
+  <small>쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</small>
+</div>
+<script>
+/* 측정용 이동 페이지: go/?p=상품코드&s=ig(출처)
+   클릭을 기록한 뒤 쿠팡 파트너스 링크로 바로 이동한다. */
+const LINKS = {"jpJfMm7Hcy": {"url": "https://link.coupang.com/a/jpJfMm7Hcy", "name": "두끼 즉석 떡볶이 (냉동), 560g, 2개", "keyword": "떡볶이", "date": "2026-12-09"}, "jpJjo184xE": {"url": "https://link.coupang.com/a/jpJjo184xE", "name": "미트엔조이 시즈닝 부채살 스테이크, 180g, 1개", "keyword": "스테이크", "date": "2026-12-09"}, "jpJhCIASjs": {"url": "https://link.coupang.com/a/jpJhCIASjs", "name": "비비고 슈크림 붕어빵 (냉동), 300g, 1개", "keyword": "붕어빵", "date": "2026-12-09"}, "jpG9S8oOnQ": {"url": "https://link.coupang.com/a/jpG9S8oOnQ", "name": "삼호어묵 CJ 정통어묵탕, 336g, 1개", "keyword": "어묵탕", "date": "2026-12-09"}};
+const GA_ID = "G-L3ZKHWP17D";
+const qs = new URLSearchParams(location.search);
+const pid = qs.get("p") || "", src = qs.get("s") || "direct";
+const item = LINKS[pid];
+const dest = item ? item.url : "../";
+document.getElementById("go").href = dest;
+if (!item) document.getElementById("msg").textContent = "상품을 찾지 못했어요. 링크 모음 페이지로 이동할게요.";
+let moved = false;
+const move = () => { if (!moved) { moved = true; location.replace(dest); } };
+if (GA_ID.startsWith("G-") && item) {
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(s);
+  gtag("js", new Date()); gtag("config", GA_ID, { send_page_view: false });
+  gtag("event", "product_click", { source: src, via: "direct_link", product_id: pid, product_name: item.name.slice(0, 90),
+                                   keyword: item.keyword, video_date: item.date, link_url: dest,
+                                   event_callback: move, transport_type: "beacon" });
+  setTimeout(move, 900);   // 통계가 막혀 있어도 0.9초 안에는 이동
+} else {
+  move();
+}
+</script>
+</body>
+</html>

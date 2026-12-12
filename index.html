@@ -132,6 +132,21 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>
+/* 클릭 측정 (Google Analytics 4). 측정 ID가 비어 있으면 아무것도 보내지 않음 */
+const GA_ID = "G-L3ZKHWP17D";
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+if (GA_ID && GA_ID.startsWith("G-")) {
+  const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(s);
+  gtag("js", new Date()); gtag("config", GA_ID, { send_page_view: false });
+}
+/* 어디서 들어왔는지: 주소 끝 ?s=ig / th / yt ... (없으면 direct) — 검색해도 유지되게 저장 */
+const SRC = (() => { const s = new URLSearchParams(location.search).get("s"); if (s) sessionStorage.setItem("yy_src", s); return s || sessionStorage.getItem("yy_src") || "direct"; })();
+function track(name, params){ if (GA_ID.startsWith("G-")) gtag("event", name, Object.assign({ source: SRC }, params)); }
+track("page_view", { page_title: document.title });
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -157,11 +172,11 @@
   <button class="moreBtn" id="more" type="button"></button>
   <div class="empty" id="empty"><b>🥲</b>찾는 음식이 아직 없어요.<br>검색어를 다시 확인하거나 위 버튼을 눌러 보세요.</div>
 
-  <p class="notice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>쿠팡 상품은 한국 배송 기준이에요 · Coupang ships within Korea.</p>
+  <p class="notice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>쿠팡 상품은 한국 배송 기준이에요 · Coupang ships within Korea.<br>어떤 상품이 인기 있는지 보기 위해 익명 방문 통계(Google Analytics)를 사용해요.</p>
   <footer><a href="https://www.youtube.com/@YumYum_Story" target="_blank" rel="noopener">▶ YouTube · yumyum story</a><br>귀여운 음식들의 쿠킹 ASMR</footer>
 </div>
 <script>
-const DATA = [{"date": "2026-12-09", "keyword": "떡볶이", "collection": "떡볶이들의 치즈 이불 🧀 떡볶이 재료", "video_title": "치즈 떡볶이 🧀 Rice Cakes Jump Into Spicy Tteokbokki | Cheese Tteokbokki ASMR", "thumb": "thumbs/2026-12-09_EP4.jpg", "youtube_url": "", "products": [{"name": "두끼 즉석 떡볶이 (냉동), 560g, 2개", "url": "https://link.coupang.com/a/jpJfMm7Hcy", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/retail/images/2025/03/20/9/5/a1a60339-fce6-4579-9a1b-fb51b0609dde.jpg"}]}, {"date": "2026-12-09", "keyword": "스테이크", "collection": "스테이크 용접공 🔥 스테이크 재료", "video_title": "스테이크 용접공 🔥 Steak Becomes a Welder | Sizzling Steak ASMR", "thumb": "thumbs/2026-12-09_EP3.jpg", "youtube_url": "", "products": [{"name": "미트엔조이 시즈닝 부채살 스테이크, 180g, 1개", "url": "https://link.coupang.com/a/jpJjo184xE", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/rs_quotation_api/vxyg3pl6/f26098ce1739438c88788206029b0cb6.jpg"}]}, {"date": "2026-12-09", "keyword": "붕어빵", "collection": "팥돌이의 황금 갑옷 🐟 붕어빵 재료", "video_title": "붕어빵 사우나 🐟 Red Bean Survives the Sauna | Korean Street Food ASMR", "thumb": "thumbs/2026-12-09_EP2.jpg", "youtube_url": "", "products": [{"name": "비비고 슈크림 붕어빵 (냉동), 300g, 1개", "url": "https://link.coupang.com/a/jpJhCIASjs", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/retail/images/154626592679808-04814e46-d26a-425c-b261-535c365c0006.jpg"}]}, {"date": "2026-12-09", "keyword": "어묵탕", "collection": "어묵이들의 겨울 목욕탕 ♨️ 어묵탕 재료", "video_title": "어묵 목욕탕 ♨️ Fish Cakes Take a Hot Bath | Korean Street Food ASMR", "thumb": "thumbs/2026-12-09_EP1.jpg", "youtube_url": "", "products": [{"name": "삼호어묵 CJ 정통어묵탕, 336g, 1개", "url": "https://link.coupang.com/a/jpG9S8oOnQ", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/retail/images/1736674163626938-587df83c-1649-414a-9fe3-5fb543c40085.jpg"}]}];
+const DATA = [{"date": "2026-12-09", "keyword": "떡볶이", "collection": "떡볶이들의 치즈 이불 🧀 떡볶이 재료", "video_title": "치즈 떡볶이 🧀 Rice Cakes Jump Into Spicy Tteokbokki | Cheese Tteokbokki ASMR", "thumb": "thumbs/2026-12-09_EP4.jpg", "youtube_url": "", "products": [{"id": "jpJfMm7Hcy", "name": "두끼 즉석 떡볶이 (냉동), 560g, 2개", "url": "https://link.coupang.com/a/jpJfMm7Hcy", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/retail/images/2025/03/20/9/5/a1a60339-fce6-4579-9a1b-fb51b0609dde.jpg"}]}, {"date": "2026-12-09", "keyword": "스테이크", "collection": "스테이크 용접공 🔥 스테이크 재료", "video_title": "스테이크 용접공 🔥 Steak Becomes a Welder | Sizzling Steak ASMR", "thumb": "thumbs/2026-12-09_EP3.jpg", "youtube_url": "", "products": [{"id": "jpJjo184xE", "name": "미트엔조이 시즈닝 부채살 스테이크, 180g, 1개", "url": "https://link.coupang.com/a/jpJjo184xE", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/rs_quotation_api/vxyg3pl6/f26098ce1739438c88788206029b0cb6.jpg"}]}, {"date": "2026-12-09", "keyword": "붕어빵", "collection": "팥돌이의 황금 갑옷 🐟 붕어빵 재료", "video_title": "붕어빵 사우나 🐟 Red Bean Survives the Sauna | Korean Street Food ASMR", "thumb": "thumbs/2026-12-09_EP2.jpg", "youtube_url": "https://youtube.com/shorts/KBAMa57kBKQ", "products": [{"id": "jpJhCIASjs", "name": "비비고 슈크림 붕어빵 (냉동), 300g, 1개", "url": "https://link.coupang.com/a/jpJhCIASjs", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/retail/images/154626592679808-04814e46-d26a-425c-b261-535c365c0006.jpg"}]}, {"date": "2026-12-09", "keyword": "어묵탕", "collection": "어묵이들의 겨울 목욕탕 ♨️ 어묵탕 재료", "video_title": "어묵 목욕탕 ♨️ Fish Cakes Take a Hot Bath | Korean Street Food ASMR", "thumb": "thumbs/2026-12-09_EP1.jpg", "youtube_url": "https://youtube.com/shorts/HuuuKczixR8", "products": [{"id": "jpG9S8oOnQ", "name": "삼호어묵 CJ 정통어묵탕, 336g, 1개", "url": "https://link.coupang.com/a/jpG9S8oOnQ", "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/230x230ex/image/retail/images/1736674163626938-587df83c-1649-414a-9fe3-5fb543c40085.jpg"}]}];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s).toLowerCase().replace(/\s+/g, "");
@@ -174,7 +189,7 @@ function card(d){
     ? `<a class="thumb" href="${esc(d.youtube_url)}" target="_blank" rel="noopener" aria-label="영상 보기">${thumbInner}</a>`
     : `<div class="thumb">${thumbInner}</div>`;
   const prods = d.products.length ? d.products.map(p => `
-      <a class="p" href="${esc(p.url)}" target="_blank" rel="sponsored noopener">
+      <a class="p" href="${esc(p.url)}" target="_blank" rel="sponsored noopener" data-pid="${esc(p.id)}" data-pname="${esc(p.name)}" data-kw="${esc(d.keyword)}" data-date="${esc(d.date)}">
         <span class="pi">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='🛒'">` : "🛒"}</span>
         <span class="pt"><span class="pn">${esc(p.name)}</span><span class="buy">쿠팡에서 보기 ›</span></span>
       </a>`).join("") : `<div class="soon">상품 준비 중이에요 🍳</div>`;
@@ -233,6 +248,16 @@ $("#q").addEventListener("input", () => { shown = PAGE; render(); });
 $("#clear").addEventListener("click", () => { $("#q").value = ""; shown = PAGE; render(); $("#q").focus(); });
 $("#q").value = new URLSearchParams(location.search).get("q") || "";
 render();
+/* 측정: 상품 클릭 · 영상 클릭 · 검색어 */
+$("#list").addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  if (a.dataset.pid) track("product_click", { product_id: a.dataset.pid, product_name: a.dataset.pname.slice(0, 90), keyword: a.dataset.kw, video_date: a.dataset.date, link_url: a.href });
+  else if (a.classList.contains("thumb") || a.classList.contains("watch")) track("video_click", { keyword: (a.closest(".card").querySelector(".kw") || {}).textContent || "" });
+});
+let qTimer; const sendSearch = () => { const q = $("#q").value.trim(); if (q) track("hub_search", { search_term: q }); };
+$("#q").addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(sendSearch, 1200); });
+document.addEventListener("click", e => { if (e.target.dataset && e.target.dataset.k) setTimeout(sendSearch, 0); });
+if ($("#q").value) sendSearch();
 </script>
 </body>
 </html>
